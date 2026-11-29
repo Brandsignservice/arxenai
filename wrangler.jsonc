@@ -1,10 +1,14 @@
 {
-  "name": "arxen",
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "arxenai",
   "compatibility_date": "2024-11-12",
-  "compatibility_flags": ["nodejs_compat"],
+  // Build the site before every deploy, so `wrangler deploy` alone is enough.
+  "build": {
+    "command": "npm run build"
+  },
   "assets": {
     "directory": "./dist",
-    "binding": "ASSETS",
+    // Serve index.html for every path so /systems, /pay, etc. open directly.
     "not_found_handling": "single-page-application"
   },
   "observability": {
