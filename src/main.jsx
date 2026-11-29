@@ -6,6 +6,7 @@ import Systems from './components/Systems'
 import Approach from './components/Approach'
 import Intelligence from './components/Intelligence'
 import { Contact, Footer } from './components/Contact'
+import PayPage from './components/PayPage'
 import { hasFinePointer, prefersReducedMotion } from './hooks'
 import './styles.css'
 
@@ -51,6 +52,16 @@ function App() {
     document.fonts?.ready.then(go)
     return () => clearTimeout(timer)
   }, [])
+
+  // The site is a single page; /pay is the one extra view (client payments).
+  if (window.location.pathname.replace(/\/+$/, '') === '/pay') {
+    return (
+      <>
+        <PayPage ready={ready} />
+        <CursorGlow />
+      </>
+    )
+  }
 
   return (
     <>

@@ -58,6 +58,7 @@ export default function Navbar({ ready }) {
                 {label}
               </a>
             ))}
+            <a href="/pay">Pay</a>
           </nav>
           <a className="nav-cta" href="#contact">
             Start a conversation <SwapArrow size={15} />
@@ -82,8 +83,12 @@ export default function Navbar({ ready }) {
               <small>0{i + 1}</small>
             </a>
           ))}
+          <a href="/pay" onClick={close} style={{ '--i': navLinks.length }}>
+            <span>Pay</span>
+            <small>0{navLinks.length + 1}</small>
+          </a>
         </nav>
-        <a className="mobile-menu-contact" href="#contact" onClick={close} style={{ '--i': navLinks.length }}>
+        <a className="mobile-menu-contact" href="#contact" onClick={close} style={{ '--i': navLinks.length + 1 }}>
           Start a conversation <ArrowUpRight size={16} />
         </a>
       </div>

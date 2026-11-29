@@ -2,6 +2,16 @@
 
 export const EMAIL = 'hello@arxen.ai'
 
+// Client payments (the /pay page). The checkout link must point at a Polar
+// product priced as "Pay what you want", so the client can choose the amount.
+export const PAY = {
+  checkoutUrl: 'https://buy.polar.sh/polar_cl_MJ8qsc4Sn3S15NkFuvwWcZdMFW33b9ACmH8NZ4JPb9i',
+  currency: 'USD', // must match the currency of the Polar product
+  symbol: '$',
+  min: 1,
+  max: 100000,
+}
+
 export const navLinks = [
   { id: 'systems', label: 'Systems' },
   { id: 'approach', label: 'Approach' },

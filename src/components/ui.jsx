@@ -6,12 +6,12 @@ import { hasFinePointer, prefersReducedMotion, useInView, useScramble } from '..
 // Drop the PNG into /public/assets/logos/ (see the .gitkeep there).
 const LOGO_SRC = '/assets/logos/logo-wordmark-white.png'
 
-export function Logo({ compact = false, footer = false }) {
+export function Logo({ compact = false, footer = false, href = '#top' }) {
   // Until the official PNG is added, fall back to plain text instead of a broken image.
   const [missing, setMissing] = useState(false)
   const className = `brand-mark ${compact ? 'is-compact' : ''} ${footer ? 'is-footer' : ''}`
   return (
-    <a className={className} href="#top" aria-label="ARXEN home">
+    <a className={className} href={href} aria-label="ARXEN home">
       {missing ? (
         <span className="brand-text">ARXEN</span>
       ) : (

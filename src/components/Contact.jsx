@@ -72,6 +72,7 @@ export function Footer() {
             <span>CONNECT</span>
             <a href={`mailto:${EMAIL}`}>Email us</a>
             <a href="#contact">LinkedIn</a>
+            <a href="/pay">Pay an invoice</a>
           </div>
         </div>
       </div>
