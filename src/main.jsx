@@ -1,14 +1,23 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import Systems from './components/Systems'
-import Approach from './components/Approach'
-import Intelligence from './components/Intelligence'
-import { Contact, Footer } from './components/Contact'
-import PayPage from './components/PayPage'
+import { Footer } from './components/Shared'
+import { AboutPage, ApproachPage, ContactPage, Home, IntelligencePage, NotFound, SystemsPage } from './pages/pages'
+import PayPage from './pages/PayPage'
+import { titles } from './content'
 import { hasFinePointer, prefersReducedMotion } from './hooks'
+import { Router, useRouter } from './router'
 import './styles.css'
+
+const pages = {
+  '/': Home,
+  '/systems': SystemsPage,
+  '/approach': ApproachPage,
+  '/intelligence': IntelligencePage,
+  '/about': AboutPage,
+  '/contact': ContactPage,
+  '/pay': PayPage,
+}
 
 // Soft light that trails the cursor across the whole page.
 function CursorGlow() {
@@ -39,7 +48,9 @@ function CursorGlow() {
 }
 
 function App() {
-  // Hold the intro until the web fonts are in, so the headline doesn't reflow mid-reveal.
+  const { path, leaving } = useRouter()
+
+  // Hold the first intro until the web fonts are in, so the headline doesn't reflow mid-reveal.
   const [ready, setReady] = useState(false)
   useEffect(() => {
     let done = false
@@ -53,30 +64,30 @@ function App() {
     return () => clearTimeout(timer)
   }, [])
 
-  // The site is a single page; /pay is the one extra view (client payments).
-  if (window.location.pathname.replace(/\/+$/, '') === '/pay') {
-    return (
-      <>
-        <PayPage ready={ready} />
-        <CursorGlow />
-      </>
-    )
-  }
+  useEffect(() => {
+    document.title = titles[path] ?? 'Page not found — ARXEN'
+  }, [path])
+
+  const Page = pages[path] ?? NotFound
+  const bare = path === '/pay' // the payment page has its own minimal header and footer
 
   return (
     <>
-      <Navbar ready={ready} />
-      <main>
-        <Hero ready={ready} />
-        <Systems />
-        <Approach />
-        <Intelligence />
-        <Contact />
-      </main>
-      <Footer />
+      {!bare && <Navbar ready={ready} />}
+      {/* Keyed by path so each page mounts fresh and replays its entrance. */}
+      <div className={`page ${leaving ? 'is-leaving' : ''}`} key={path}>
+        <main>
+          <Page ready={ready} />
+        </main>
+        {!bare && <Footer />}
+      </div>
       <CursorGlow />
     </>
   )
 }
 
-createRoot(document.getElementById('root')).render(<App />)
+createRoot(document.getElementById('root')).render(
+  <Router>
+    <App />
+  </Router>,
+)

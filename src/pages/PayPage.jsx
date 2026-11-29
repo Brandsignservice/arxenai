@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import { ArrowLeft, Lock } from 'lucide-react'
 import { EMAIL, PAY } from '../content'
-import { Eyebrow, Logo, Reveal, SwapArrow } from './ui'
+import { useIntro } from '../hooks'
+import { Link } from '../router'
+import { Eyebrow, Logo, Reveal, SwapArrow } from '../components/ui'
 
 // Keep digits and a single decimal point, at most two decimals.
 function cleanAmount(raw) {
@@ -20,7 +22,8 @@ const steps = [
   { no: '03', title: 'Get your receipt', copy: 'A receipt is emailed to you as soon as the payment clears.' },
 ]
 
-export default function PayPage({ ready }) {
+export default function PayPage({ ready: fontsReady }) {
+  const ready = useIntro(fontsReady)
   // A link like /pay?amount=250&ref=INV-104 arrives with the form already filled in.
   const query = new URLSearchParams(window.location.search)
   const [amount, setAmount] = useState(() => cleanAmount(query.get('amount') ?? ''))
@@ -29,7 +32,6 @@ export default function PayPage({ ready }) {
   const [leaving, setLeaving] = useState(false)
 
   useEffect(() => {
-    document.title = 'Pay — ARXEN'
     // Coming back from the checkout with the browser's back button restores the page; re-enable the button.
     const reset = () => setLeaving(false)
     window.addEventListener('pageshow', reset)
@@ -62,14 +64,14 @@ export default function PayPage({ ready }) {
 
       <header className={`navbar pay-nav ${ready ? 'is-ready' : ''}`}>
         <div className="nav-shell">
-          <Logo href="/" />
-          <a className="text-link" href="/">
+          <Logo />
+          <Link className="text-link" href="/">
             <ArrowLeft size={15} strokeWidth={1.6} /> Back to site
-          </a>
+          </Link>
         </div>
       </header>
 
-      <main className="section-shell pay-shell">
+      <div className="section-shell pay-shell">
         <div className="pay-intro">
           <Eyebrow show={ready}>CLIENT PAYMENT</Eyebrow>
           <h1 className={`lines ${ready ? 'is-in' : ''}`} aria-label="Pay your invoice.">
@@ -144,7 +146,7 @@ export default function PayPage({ ready }) {
             </p>
           </form>
         </Reveal>
-      </main>
+      </div>
 
       <footer className="pay-foot">
         <span>© {new Date().getFullYear()} ARXEN AI SYSTEMS</span>

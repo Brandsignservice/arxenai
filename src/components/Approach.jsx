@@ -1,18 +1,20 @@
 import React, { useRef, useState } from 'react'
 import { process } from '../content'
 import { clamp, prefersReducedMotion, useScrollFrame } from '../hooks'
-import { Eyebrow, Lines, Reveal, SwapArrow } from './ui'
+import { ArrowLink, Eyebrow, Lines, Reveal } from './ui'
 
 function Process() {
   const ref = useRef(null)
   const [reached, setReached] = useState(prefersReducedMotion() ? process.length : 0)
+  const furthest = useRef(0)
 
   // The rail fills as the block scrolls through the viewport; steps light up as it reaches them.
   useScrollFrame((y, vh) => {
     const el = ref.current
     if (!el || prefersReducedMotion()) return
     const rect = el.getBoundingClientRect()
-    const progress = clamp((vh * 0.85 - rect.top) / Math.max(vh * 0.55, rect.height))
+    const progress = Math.max(furthest.current, clamp((vh * 0.85 - rect.top) / Math.max(vh * 0.55, rect.height)))
+    furthest.current = progress // the rail only ever fills, it never drains on scroll up
     el.style.setProperty('--p', progress.toFixed(3))
     setReached(Math.min(process.length, Math.floor(progress * process.length + 0.98)))
   })
@@ -42,15 +44,22 @@ function Process() {
   )
 }
 
+function Orbit() {
+  return (
+    <div className="approach-orbit" aria-hidden="true">
+      <span className="orbit orbit-a"><i /></span>
+      <span className="orbit orbit-b"><i /></span>
+      <span className="orbit orbit-c"><i /></span>
+    </div>
+  )
+}
+
+/** Home page teaser. */
 export default function Approach() {
   return (
-    <section className="approach section-pad" id="approach">
+    <section className="approach section-pad">
       <div className="grid-texture" aria-hidden="true" />
-      <div className="approach-orbit" aria-hidden="true">
-        <span className="orbit orbit-a"><i /></span>
-        <span className="orbit orbit-b"><i /></span>
-        <span className="orbit orbit-c"><i /></span>
-      </div>
+      <Orbit />
       <div className="section-shell">
         <div className="approach-shell">
           <div className="approach-title">
@@ -62,20 +71,29 @@ export default function Approach() {
               The most powerful technology disappears into the work. We pair deep technical craft with a clear-eyed view of the business to build
               intelligence that feels inevitable.
             </Reveal>
-            <Reveal className="approach-detail" delay={120}>
-              <div className="detail-rule" />
-              <p>
-                Every engagement begins with a blank page and a sharp question:{' '}
-                <strong>what becomes possible when intelligence is native to the operation?</strong>
-              </p>
-            </Reveal>
-            <Reveal delay={220}>
-              <a className="text-link green-link" href="#contact">
-                Our point of view <SwapArrow size={16} />
-              </a>
+            <Reveal delay={160}>
+              <ArrowLink href="/approach">How we work</ArrowLink>
             </Reveal>
           </div>
         </div>
+      </div>
+    </section>
+  )
+}
+
+/** Approach page body: the founding question, then the engagement timeline. */
+export function ApproachDetail() {
+  return (
+    <section className="approach approach-detail-section section-pad">
+      <div className="grid-texture" aria-hidden="true" />
+      <Orbit />
+      <div className="section-shell">
+        <Reveal className="question">
+          <span>Every engagement begins with a blank page and a sharp question</span>
+          <p>
+            What becomes possible when intelligence is <em>native</em> to the operation?
+          </p>
+        </Reveal>
         <Process />
       </div>
     </section>

@@ -1,7 +1,8 @@
 import React from 'react'
 import { Network, ScanLine, Zap } from 'lucide-react'
 import { systems } from '../content'
-import { Eyebrow, Lines, Reveal, SwapArrow } from './ui'
+import { Link } from '../router'
+import { ArrowLink, Eyebrow, Lines, Reveal, SwapArrow } from './ui'
 
 // --- Small looping diagrams, one per system -------------------------------
 
@@ -126,15 +127,57 @@ function SystemCard({ system, index }) {
             {system.title[1]}
           </h3>
           <p>{system.copy}</p>
-          <a className="card-link" href="#contact">
-            Discuss this system <SwapArrow size={16} />
-          </a>
+          <Link className="card-link" href="/systems">
+            Explore this system <SwapArrow size={16} />
+          </Link>
         </div>
       </article>
     </Reveal>
   )
 }
 
+/** Full-width rows for the Systems page: diagram on one side, detail on the other. */
+export function SystemRows() {
+  return (
+    <section className="system-rows section-pad">
+      <div className="section-shell">
+        {systems.map((system) => {
+          const Viz = visuals[system.key]
+          const Icon = icons[system.key]
+          return (
+            <article className="system-row" key={system.key}>
+              <Reveal className="row-viz">
+                <span className="row-tag">
+                  <Icon size={16} strokeWidth={1.3} /> {system.title.join(' ')}
+                </span>
+                <Viz />
+              </Reveal>
+              <div className="row-body">
+                <Reveal as="span" className="card-no">
+                  {system.no} / 0{systems.length}
+                </Reveal>
+                <Lines lines={system.title} />
+                <Reveal as="p" delay={120}>
+                  {system.copy}
+                </Reveal>
+                <Reveal as="ul" className="row-covers" delay={200}>
+                  {system.covers.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </Reveal>
+                <Reveal delay={280}>
+                  <ArrowLink href="/contact">Discuss this system</ArrowLink>
+                </Reveal>
+              </div>
+            </article>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
+/** Home page teaser: the three systems as cards. */
 export default function Systems() {
   return (
     <section className="systems section-pad" id="systems">

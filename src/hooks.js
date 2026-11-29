@@ -104,3 +104,20 @@ export function useScramble(text, active, duration = 750) {
   }, [text, active, duration])
   return output
 }
+
+/** False on mount, true a frame later (once `ready`), so entrance transitions replay on every page. */
+export function useIntro(ready = true) {
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    if (!ready) return
+    let inner = 0
+    const outer = requestAnimationFrame(() => {
+      inner = requestAnimationFrame(() => setOn(true))
+    })
+    return () => {
+      cancelAnimationFrame(outer)
+      cancelAnimationFrame(inner)
+    }
+  }, [ready])
+  return on
+}

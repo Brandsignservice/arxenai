@@ -1,7 +1,8 @@
 import React, { useState } from 'react'
 import { CirclePlay } from 'lucide-react'
 import { systems, ticker } from '../content'
-import { useScramble } from '../hooks'
+import { useIntro, useScramble } from '../hooks'
+import { Link } from '../router'
 import SignalField from './SignalField'
 import { Eyebrow, PrimaryButton } from './ui'
 
@@ -39,16 +40,17 @@ function FormCaption({ index, ready }) {
 }
 
 export default function Hero({ ready }) {
+  const on = useIntro(ready)
   const [form, setForm] = useState(0)
   const accent = 'engineered.'
   return (
-    <section className={`hero ${ready ? 'is-ready' : ''}`} id="top">
+    <section className={`hero ${on ? 'is-ready' : ''}`}>
       <div className="grid-texture" aria-hidden="true" />
       <div className="hero-glow" aria-hidden="true" />
       <SignalField onForm={setForm} />
       <div className="hero-shell">
         <div className="hero-copy">
-          <Eyebrow show={ready}>AI SYSTEMS / EST. 2024</Eyebrow>
+          <Eyebrow show={on}>AI SYSTEMS / EST. 2024</Eyebrow>
           <h1 aria-label="Intelligence, engineered.">
             <span className="line" aria-hidden="true">
               <span className="line-inner">Intelligence,</span>
@@ -67,10 +69,10 @@ export default function Hero({ ready }) {
             We design and deploy intelligent systems that turn complex operations into a competitive advantage.
           </p>
           <div className="hero-actions hero-fade" style={{ '--d': '760ms' }}>
-            <PrimaryButton href="#systems">Explore our systems</PrimaryButton>
-            <a className="text-link" href="#approach">
+            <PrimaryButton href="/systems">Explore our systems</PrimaryButton>
+            <Link className="text-link" href="/approach">
               <CirclePlay size={17} strokeWidth={1.5} /> See how we think
-            </a>
+            </Link>
           </div>
         </div>
       </div>
@@ -79,7 +81,7 @@ export default function Hero({ ready }) {
           <span className="scroll-line" />
           Scroll to explore
         </a>
-        <FormCaption index={form} ready={ready} />
+        <FormCaption index={form} ready={on} />
       </div>
       <Ticker />
     </section>

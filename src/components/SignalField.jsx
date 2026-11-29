@@ -77,7 +77,11 @@ const rings = [
   { radius: 1.92, tilt: 0.92, roll: 0.62, speed: 0.13, offset: 4.2 },
 ]
 
-export default function SignalField({ onForm }) {
+const ORDER = ['sphere', 'coil', 'wave']
+
+// `only` pins the field to one form; otherwise it cycles all three.
+// `page` uses the smaller placement for inner page headers.
+export default function SignalField({ onForm, only, page = false }) {
   const canvasRef = useRef(null)
   const onFormRef = useRef(onForm)
   onFormRef.current = onForm
@@ -90,7 +94,8 @@ export default function SignalField({ onForm }) {
 
     let count = compact.matches ? 850 : 1500
     let forms = buildForms(count)
-    let sequence = [forms.sphere, forms.coil, forms.wave]
+    const pick = (set) => (only ? [set[only]] : ORDER.map((name) => set[name]))
+    let sequence = pick(forms)
 
     let width = 0
     let height = 0
@@ -102,8 +107,8 @@ export default function SignalField({ onForm }) {
     let last = 0
     let time = 0
 
-    let from = reduce ? forms.sphere : forms.noise
-    let to = forms.sphere
+    let from = reduce ? sequence[0] : forms.noise
+    let to = sequence[0]
     let index = 0
     let morphStart = 0.1
     let morphLength = 2.6
@@ -126,6 +131,10 @@ export default function SignalField({ onForm }) {
         cx = width * 0.5
         cy = (top + bottom) / 2
         radius = Math.max(70, Math.min(width * 0.33, 170, (bottom - top) * 0.46))
+      } else if (page) {
+        cx = width * 0.78
+        cy = height * 0.54
+        radius = Math.min(width * 0.15, height * 0.3)
       } else {
         cx = width * 0.73
         cy = height * 0.47
@@ -136,8 +145,8 @@ export default function SignalField({ onForm }) {
         const fromIndex = sequence.indexOf(from)
         count = wanted
         forms = buildForms(count)
-        sequence = [forms.sphere, forms.coil, forms.wave]
-        from = fromIndex < 0 ? forms.sphere : sequence[fromIndex]
+        sequence = pick(forms)
+        from = fromIndex < 0 ? sequence[0] : sequence[fromIndex]
         to = sequence[index]
       }
       if (!running) draw(performance.now())
@@ -158,7 +167,7 @@ export default function SignalField({ onForm }) {
       last = now
       if (running) time += dt
       if (reduce) time = 20
-      if (!reduce && time > nextAt) advance()
+      if (!reduce && sequence.length > 1 && time > nextAt) advance()
 
       pointer.x += (pointer.targetX - pointer.x) * 0.06
       pointer.y += (pointer.targetY - pointer.y) * 0.06
@@ -326,7 +335,7 @@ export default function SignalField({ onForm }) {
       window.removeEventListener('pointermove', onPointerMove)
       document.documentElement.removeEventListener('pointerleave', onPointerLeave)
     }
-  }, [])
+  }, [only, page])
 
   return <canvas className="signal-field" ref={canvasRef} aria-hidden="true" />
 }

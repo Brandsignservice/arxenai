@@ -1,9 +1,10 @@
 import React, { useState } from 'react'
 import { Check, ChevronRight, Copy } from 'lucide-react'
 import { EMAIL } from '../content'
+import { Link } from '../router'
 import { Eyebrow, Lines, Logo, PrimaryButton, Reveal } from './ui'
 
-function CopyEmail() {
+export function CopyEmail() {
   const [copied, setCopied] = useState(false)
   const copy = async () => {
     try {
@@ -22,9 +23,10 @@ function CopyEmail() {
   )
 }
 
-export function Contact() {
+/** Closing call to action shown at the bottom of every page except Contact and Pay. */
+export function CtaBand() {
   return (
-    <section className="contact section-pad" id="contact">
+    <section className="contact section-pad">
       <div className="contact-glow" aria-hidden="true" />
       <div className="contact-rings" aria-hidden="true">
         <i />
@@ -34,13 +36,13 @@ export function Contact() {
       </div>
       <div className="section-shell contact-shell">
         <div>
-          <Eyebrow number="04">BEGIN HERE</Eyebrow>
+          <Eyebrow>BEGIN HERE</Eyebrow>
           <Lines lines={['Ready to build', <em key="w">what's next?</em>]} />
         </div>
         <div className="contact-side">
           <Reveal as="p">Tell us where you want to go. We'll help you figure out what it takes to get there.</Reveal>
           <Reveal className="contact-actions" delay={120}>
-            <PrimaryButton href={`mailto:${EMAIL}`}>Start a conversation</PrimaryButton>
+            <PrimaryButton href="/contact">Start a conversation</PrimaryButton>
             <CopyEmail />
           </Reveal>
         </div>
@@ -51,7 +53,7 @@ export function Contact() {
 
 export function Footer() {
   return (
-    <footer className="footer" id="about">
+    <footer className="footer">
       <div className="footer-shell">
         <div className="footer-brand">
           <Logo footer />
@@ -64,24 +66,25 @@ export function Footer() {
         <div className="footer-links">
           <div>
             <span>EXPLORE</span>
-            <a href="#systems">Systems</a>
-            <a href="#approach">Approach</a>
-            <a href="#intelligence">Intelligence</a>
+            <Link href="/systems">Systems</Link>
+            <Link href="/approach">Approach</Link>
+            <Link href="/intelligence">Intelligence</Link>
+            <Link href="/about">About</Link>
           </div>
           <div>
             <span>CONNECT</span>
+            <Link href="/contact">Contact</Link>
             <a href={`mailto:${EMAIL}`}>Email us</a>
-            <a href="#contact">LinkedIn</a>
-            <a href="/pay">Pay an invoice</a>
+            <Link href="/pay">Pay an invoice</Link>
           </div>
         </div>
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} ARXEN AI SYSTEMS</span>
         <span>MADE FOR THE NEXT SYSTEM</span>
-        <a href="#top">
+        <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
           Back to top <ChevronRight size={14} />
-        </a>
+        </button>
       </div>
     </footer>
   )

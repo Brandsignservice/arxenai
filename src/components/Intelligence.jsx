@@ -1,11 +1,11 @@
 import React, { useRef, useState } from 'react'
 import { points } from '../content'
 import { clamp, prefersReducedMotion, useScrollFrame } from '../hooks'
-import { Eyebrow, Lines, Reveal } from './ui'
+import { ArrowLink, Eyebrow, Reveal } from './ui'
 
 const sentences = ['Most organizations are asking AI to do more.', 'We ask it to see more.']
 
-// Words light up one by one as the statement scrolls through the viewport.
+// Words light up one by one as the statement scrolls into the viewport, and stay lit.
 function Statement() {
   const ref = useRef(null)
   const words = sentences.flatMap((sentence, s) => sentence.split(' ').map((word) => ({ word, accent: s === 1 })))
@@ -15,7 +15,8 @@ function Statement() {
     const el = ref.current
     if (!el || prefersReducedMotion()) return
     const rect = el.getBoundingClientRect()
-    setLit(Math.round(clamp((vh * 0.82 - rect.top) / (vh * 0.45)) * words.length))
+    const reached = Math.round(clamp((vh * 0.82 - rect.top) / (vh * 0.45)) * words.length)
+    setLit((current) => Math.max(current, reached))
   })
 
   let n = 0
@@ -38,14 +39,26 @@ function Statement() {
   )
 }
 
+/** Home page teaser: just the statement. */
+export function StatementBand() {
+  return (
+    <section className="intelligence statement-band section-pad">
+      <div className="section-shell">
+        <Eyebrow number="03">THE DIFFERENCE</Eyebrow>
+        <Statement />
+        <Reveal delay={120}>
+          <ArrowLink href="/intelligence">What sets us apart</ArrowLink>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
+/** Intelligence page body. */
 export default function Intelligence() {
   return (
-    <section className="intelligence section-pad" id="intelligence">
+    <section className="intelligence section-pad">
       <div className="section-shell">
-        <div className="intel-head">
-          <Eyebrow number="03">THE DIFFERENCE</Eyebrow>
-          <Lines lines={['Built for the', <em key="e">edge.</em>]} />
-        </div>
         <div className="intel-grid">
           <Statement />
           <div className="intel-points">
