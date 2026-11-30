@@ -5,19 +5,19 @@ import { Link } from '../router'
 import SignalField from './SignalField'
 
 // Official ARXEN asset — used exactly as uploaded, never redrawn.
-// Drop the PNG into /public/assets/logos/ (see the .gitkeep there).
-const LOGO_SRC = '/assets/logos/logo-wordmark-white.png'
+const LOGO_SOURCES = ['/assets/logos/logo-wordmark-white.svg', '/assets/logos/logo-wordmark-white.png']
 
 export function Logo({ compact = false, footer = false, onClick }) {
-  // Until the official PNG is added, fall back to plain text instead of a broken image.
-  const [missing, setMissing] = useState(false)
+  // Try the SVG, then the PNG; plain text only if neither file can be loaded.
+  const [attempt, setAttempt] = useState(0)
+  const missing = attempt >= LOGO_SOURCES.length
   const className = `brand-mark ${compact ? 'is-compact' : ''} ${footer ? 'is-footer' : ''}`
   return (
     <Link className={className} href="/" aria-label="ARXEN home" onClick={onClick}>
       {missing ? (
         <span className="brand-text">ARXEN</span>
       ) : (
-        <img src={LOGO_SRC} alt="ARXEN AI Systems" onError={() => setMissing(true)} />
+        <img src={LOGO_SOURCES[attempt]} alt="ARXEN AI Systems" onError={() => setAttempt((n) => n + 1)} />
       )}
     </Link>
   )
@@ -160,5 +160,26 @@ export function PageHero({ ready, number, label, lines, lede, form, children }) 
         )}
       </div>
     </section>
+  )
+}
+
+// Simple line glyphs for the two social channels (the icon set ships no brand icons).
+export function InstagramIcon({ size = 16 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  )
+}
+
+export function LinkedInIcon({ size = 16 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
   )
 }

@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
 import { Check, ChevronRight, Copy } from 'lucide-react'
-import { EMAIL } from '../content'
+import { EMAIL, SOCIAL } from '../content'
 import { Link } from '../router'
-import { Eyebrow, Lines, Logo, PrimaryButton, Reveal } from './ui'
+import { Eyebrow, InstagramIcon, Lines, LinkedInIcon, Logo, PrimaryButton, Reveal } from './ui'
 
 export function CopyEmail() {
   const [copied, setCopied] = useState(false)
@@ -62,11 +62,19 @@ export function Footer() {
             <br />
             for intelligence.
           </p>
+          <div className="footer-social">
+            <a href={SOCIAL.instagram.href} target="_blank" rel="noopener noreferrer" aria-label={`ARXEN on Instagram (${SOCIAL.instagram.handle})`}>
+              <InstagramIcon size={17} />
+            </a>
+            <a href={SOCIAL.linkedin.href} target="_blank" rel="noopener noreferrer" aria-label="ARXEN on LinkedIn">
+              <LinkedInIcon size={17} />
+            </a>
+          </div>
         </div>
         <div className="footer-links">
           <div>
             <span>EXPLORE</span>
-            <Link href="/systems">Systems</Link>
+            <Link href="/services">Services</Link>
             <Link href="/approach">Approach</Link>
             <Link href="/intelligence">Intelligence</Link>
             <Link href="/about">About</Link>
@@ -74,7 +82,13 @@ export function Footer() {
           <div>
             <span>CONNECT</span>
             <Link href="/contact">Contact</Link>
-            <a href={`mailto:${EMAIL}`}>Email us</a>
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <a href={SOCIAL.instagram.href} target="_blank" rel="noopener noreferrer">
+              Instagram
+            </a>
+            <a href={SOCIAL.linkedin.href} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
             <Link href="/pay">Pay an invoice</Link>
           </div>
         </div>

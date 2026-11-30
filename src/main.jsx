@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import Navbar from './components/Navbar'
 import { Footer } from './components/Shared'
-import { AboutPage, ApproachPage, ContactPage, Home, IntelligencePage, NotFound, SystemsPage } from './pages/pages'
+import { AboutPage, ApproachPage, ContactPage, Home, IntelligencePage, NotFound, ServicesPage } from './pages/pages'
 import PayPage from './pages/PayPage'
 import { titles } from './content'
 import { hasFinePointer, prefersReducedMotion } from './hooks'
@@ -11,7 +11,7 @@ import './styles.css'
 
 const pages = {
   '/': Home,
-  '/systems': SystemsPage,
+  '/services': ServicesPage,
   '/approach': ApproachPage,
   '/intelligence': IntelligencePage,
   '/about': AboutPage,
