@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { CirclePlay } from 'lucide-react'
-import { systems, ticker } from '../content'
+import { services, ticker } from '../content'
 import { useIntro, useScramble } from '../hooks'
 import { Link } from '../router'
 import SignalField from './SignalField'
@@ -27,12 +27,12 @@ function Ticker() {
 }
 
 function FormCaption({ index, ready }) {
-  const name = systems[index].title.join(' ').toUpperCase()
+  const name = services[index].title.join(' ').toUpperCase()
   const label = useScramble(name, ready, 600)
   return (
     <div className="form-caption" aria-hidden="true">
       <span className="form-count">
-        0{index + 1} <i>/ 0{systems.length}</i>
+        0{index + 1} <i>/ 0{services.length}</i>
       </span>
       <span className="form-name">{label}</span>
     </div>
@@ -66,10 +66,10 @@ export default function Hero({ ready }) {
             </span>
           </h1>
           <p className="hero-description hero-fade" style={{ '--d': '620ms' }}>
-            We design and deploy intelligent systems that turn complex operations into a competitive advantage.
+            We design, develop, and automate world-class AI systems that turn complex operations into an undeniable competitive advantage.
           </p>
           <div className="hero-actions hero-fade" style={{ '--d': '760ms' }}>
-            <PrimaryButton href="/systems">Explore our systems</PrimaryButton>
+            <PrimaryButton href="/services">Explore our services</PrimaryButton>
             <Link className="text-link" href="/approach">
               <CirclePlay size={17} strokeWidth={1.5} /> See how we think
             </Link>
@@ -77,7 +77,7 @@ export default function Hero({ ready }) {
         </div>
       </div>
       <div className="hero-foot hero-fade" style={{ '--d': '1100ms' }}>
-        <a className="scroll-hint" href="#systems" aria-label="Scroll to systems">
+        <a className="scroll-hint" href="#services" aria-label="Scroll to services">
           <span className="scroll-line" />
           Scroll to explore
         </a>

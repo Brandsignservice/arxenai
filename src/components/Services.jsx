@@ -1,10 +1,10 @@
 import React from 'react'
-import { Network, ScanLine, Zap } from 'lucide-react'
-import { systems } from '../content'
+import { Bot, Check, Globe, Workflow } from 'lucide-react'
+import { services } from '../content'
 import { Link } from '../router'
 import { ArrowLink, Eyebrow, Lines, Reveal, SwapArrow } from './ui'
 
-// --- Small looping diagrams, one per system -------------------------------
+// --- Small looping diagrams, one per service ------------------------------
 
 const layers = [
   [28, 55, 82],
@@ -13,7 +13,8 @@ const layers = [
 ]
 const layerX = [56, 160, 264]
 
-function CognitiveViz() {
+// Agents: signals passing through a network.
+function AgentsViz() {
   const edges = []
   for (let l = 0; l < 2; l++)
     layers[l].forEach((y1, a) =>
@@ -46,7 +47,8 @@ function CognitiveViz() {
   )
 }
 
-function AutonomousViz() {
+// Automation: a pipeline that runs, loops back and runs again.
+function FlowViz() {
   const stops = [52, 124, 196, 268]
   return (
     <svg viewBox="0 0 320 110" className="viz" aria-hidden="true">
@@ -69,42 +71,32 @@ function AutonomousViz() {
   )
 }
 
-// Deterministic "noise" and the clean signal hidden inside it.
-const noisePath = (() => {
-  let seed = 7
-  const next = () => ((seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5) * 2
-  let d = ''
-  for (let x = 12; x <= 308; x += 6) d += `${x === 12 ? 'M' : 'L'}${x} ${(55 + next() * 22).toFixed(1)}`
-  return d
-})()
-const signalPath = (() => {
-  let d = ''
-  for (let x = 12; x <= 308; x += 4) {
-    const t = (x - 12) / 296
-    d += `${x === 12 ? 'M' : 'L'}${x} ${(55 - Math.sin(t * Math.PI * 5) * 24 * (0.45 + t * 0.55)).toFixed(1)}`
-  }
-  return d
-})()
 
-function SignalViz() {
+// Websites and apps: an interface assembling itself inside a browser window.
+function BuildViz() {
   return (
     <svg viewBox="0 0 320 110" className="viz" aria-hidden="true">
-      <path className="viz-noise" d={noisePath} />
-      <path className="viz-signal" pathLength="100" d={signalPath} />
-      <g className="viz-scan">
-        <line x1="0" y1="8" x2="0" y2="102" />
-        <rect x="-26" y="8" width="26" height="94" />
-      </g>
+      <rect className="viz-edge" x="62" y="6" width="196" height="98" rx="4" />
+      <line className="viz-edge" x1="62" y1="22" x2="258" y2="22" />
+      {[72, 80, 88].map((x) => (
+        <circle key={x} className="viz-dot" cx={x} cy="14" r="2" />
+      ))}
+      <rect className="viz-block" x="76" y="34" width="74" height="9" style={{ animationDelay: '0s' }} />
+      <rect className="viz-block" x="76" y="49" width="52" height="5" style={{ animationDelay: '.35s' }} />
+      <rect className="viz-block" x="76" y="59" width="60" height="5" style={{ animationDelay: '.6s' }} />
+      <rect className="viz-block viz-block-solid" x="76" y="76" width="36" height="12" style={{ animationDelay: '.95s' }} />
+      <rect className="viz-block viz-block-frame" x="170" y="34" width="74" height="56" style={{ animationDelay: '1.3s' }} />
+      <path className="viz-signal" pathLength="100" d="M178 78 L192 66 L204 72 L218 52 L236 44" />
     </svg>
   )
 }
 
-const visuals = { cognitive: CognitiveViz, autonomous: AutonomousViz, signal: SignalViz }
-const icons = { cognitive: Network, autonomous: Zap, signal: ScanLine }
+const visuals = { build: BuildViz, automation: FlowViz, agents: AgentsViz }
+const icons = { build: Globe, automation: Workflow, agents: Bot }
 
-function SystemCard({ system, index }) {
-  const Viz = visuals[system.key]
-  const Icon = icons[system.key]
+function ServiceCard({ service, index }) {
+  const Viz = visuals[service.key]
+  const Icon = icons[service.key]
   const track = (event) => {
     const rect = event.currentTarget.getBoundingClientRect()
     event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`)
@@ -118,17 +110,17 @@ function SystemCard({ system, index }) {
         </div>
         <div className="card-body">
           <div className="card-top">
-            <span className="card-no">{system.no}</span>
+            <span className="card-no">{service.no}</span>
             <Icon size={24} strokeWidth={1.2} />
           </div>
           <h3>
-            {system.title[0]}
+            {service.title[0]}
             <br />
-            {system.title[1]}
+            {service.title[1]}
           </h3>
-          <p>{system.copy}</p>
-          <Link className="card-link" href="/systems">
-            Explore this system <SwapArrow size={16} />
+          <p>{service.copy}</p>
+          <Link className="card-link" href="/services">
+            Explore this service <SwapArrow size={16} />
           </Link>
         </div>
       </article>
@@ -136,37 +128,44 @@ function SystemCard({ system, index }) {
   )
 }
 
-/** Full-width rows for the Systems page: diagram on one side, detail on the other. */
-export function SystemRows() {
+/** Full-width rows for the Services page: diagram on one side, detail on the other. */
+export function ServiceRows() {
   return (
     <section className="system-rows section-pad">
       <div className="section-shell">
-        {systems.map((system) => {
-          const Viz = visuals[system.key]
-          const Icon = icons[system.key]
+        {services.map((service) => {
+          const Viz = visuals[service.key]
+          const Icon = icons[service.key]
           return (
-            <article className="system-row" key={system.key}>
+            <article className="system-row" key={service.key}>
               <Reveal className="row-viz">
                 <span className="row-tag">
-                  <Icon size={16} strokeWidth={1.3} /> {system.title.join(' ')}
+                  <Icon size={16} strokeWidth={1.3} /> {service.title.join(' ')}
                 </span>
                 <Viz />
+                <ul className="row-tags">
+                  {service.tags.map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
               </Reveal>
               <div className="row-body">
                 <Reveal as="span" className="card-no">
-                  {system.no} / 0{systems.length}
+                  {service.no} / 0{services.length}
                 </Reveal>
-                <Lines lines={system.title} />
+                <Lines lines={service.title} />
                 <Reveal as="p" delay={120}>
-                  {system.copy}
+                  {service.copy}
                 </Reveal>
                 <Reveal as="ul" className="row-covers" delay={200}>
-                  {system.covers.map((item) => (
-                    <li key={item}>{item}</li>
+                  {service.features.map((item) => (
+                    <li key={item}>
+                      <Check size={14} strokeWidth={1.8} /> {item}
+                    </li>
                   ))}
                 </Reveal>
                 <Reveal delay={280}>
-                  <ArrowLink href="/contact">Discuss this system</ArrowLink>
+                  <ArrowLink href={`/contact?service=${service.key}`}>Inquire about this service</ArrowLink>
                 </Reveal>
               </div>
             </article>
@@ -177,23 +176,23 @@ export function SystemRows() {
   )
 }
 
-/** Home page teaser: the three systems as cards. */
-export default function Systems() {
+/** Home page teaser: the three services as cards. */
+export default function Services() {
   return (
-    <section className="systems section-pad" id="systems">
+    <section className="systems section-pad" id="services">
       <div className="section-shell">
         <div className="section-intro">
           <div>
-            <Eyebrow number="01">WHAT WE BUILD</Eyebrow>
+            <Eyebrow number="01">OUR CORE SERVICES</Eyebrow>
             <Lines lines={['Beyond automation.', <em key="a">Advantage.</em>]} />
           </div>
           <Reveal as="p" delay={200}>
-            AI is not a feature. It is a new operating layer. We build the systems that make it real — from first principle to full scale.
+            Three dedicated disciplines, engineered from first principles to scale your business with intelligence.
           </Reveal>
         </div>
         <div className="system-list">
-          {systems.map((system, i) => (
-            <SystemCard key={system.key} system={system} index={i} />
+          {services.map((service, i) => (
+            <ServiceCard key={service.key} service={service} index={i} />
           ))}
         </div>
       </div>

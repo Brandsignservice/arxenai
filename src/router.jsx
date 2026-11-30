@@ -1,9 +1,9 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { prefersReducedMotion } from './hooks'
 
-// A very small client-side router: real URLs (/systems, /about, …) without a
+// A very small client-side router: real URLs (/services, /about, …) without a
 // full page reload, with a short fade between pages. The host serves
-// index.html for every path (see wrangler.jsonc), so deep links work.
+// index.html for every path (see vercel.json), so deep links work.
 
 const RouterContext = createContext({ path: '/', leaving: false, navigate: () => {} })
 

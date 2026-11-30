@@ -68,7 +68,7 @@ export default function Approach() {
           </div>
           <div className="approach-body">
             <Reveal as="p" className="large-copy">
-              The most powerful technology disappears into the work. We pair deep technical craft with a clear-eyed view of the business to build
+              The most powerful technology disappears into the work. We pair deep technical craft with a clear-eyed view of your business to build
               intelligence that feels inevitable.
             </Reveal>
             <Reveal delay={160}>
@@ -89,7 +89,7 @@ export function ApproachDetail() {
       <Orbit />
       <div className="section-shell">
         <Reveal className="question">
-          <span>Every engagement begins with a blank page and a sharp question</span>
+          <span>Every engagement begins with a sharp question</span>
           <p>
             What becomes possible when intelligence is <em>native</em> to the operation?
           </p>
